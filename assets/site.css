@@ -1,0 +1,654 @@
+/* ==========================================================================
+   Eastlake Police Victim Assistance Program — site.css
+   Rebuilt from the desktop/mobile screenshots in this folder.
+   Token names (--paper, --rule, --ink, --deep, --deep-80, --mid, --muted,
+   --gold, --gold-deep, --gold-wash, --gold-edge) are the ones the page
+   markup already references inline, so they must keep these exact names.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Tokens
+   -------------------------------------------------------------------------- */
+:root{
+  /* surfaces.
+     --paper is the *raised* surface (cards, inputs, the light band), not the
+     page. The form page's inline CSS fills its inputs, .legal, .ack and .yn
+     pills with var(--paper) and they render white in the reference, which is
+     what pins this token to #FFF and gives the page its own token below. */
+  --paper:      #FFFFFF;
+  --white:      #FFFFFF;   /* alias, kept for anything reaching for it */
+  --sand:       #EFEFE8;   /* page background */
+  --nav-bg:     #F7F7F5;
+  --rule:       #E2E1D8;   /* hairlines, card + input borders */
+  --rule-soft:  #EBEBE4;
+
+  /* text on light */
+  --deep:       #16232A;   /* headings */
+  --deep-80:    #3A464B;   /* form labels, strong small caps */
+  --ink:        #2F3E45;   /* lede + input text */
+  --muted:      #59625D;   /* secondary body copy */
+  --soft:       #7C857F;   /* meta, fine print */
+  --mid:        #4C6974;   /* accent rule, input focus */
+
+  /* gold */
+  --gold:       #C17A2E;   /* the brand orange (solid fills, on dark) */
+  --gold-deep:  #80541A;   /* the same orange as *text on light* */
+  --gold-wash:  #F5E6CC;   /* cream chip / notice fill */
+  --gold-edge:  #E3CDA1;   /* border for cream fills */
+
+  /* dark bands */
+  --band-top:   #16232A;
+  --band-bot:   #101A20;
+  --band-text:  #B1B192;   /* olive body copy on dark */
+  --band-line:  #2C3A41;
+  --foot:       #121D22;
+  --foot-text:  #C6C5AC;
+  --foot-link:  #E6E2D2;
+  --foot-fine:  #8E8F70;
+
+  /* type */
+  --serif: "Frank Ruhl Libre", Georgia, "Times New Roman", serif;
+  --sans:  "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset / base
+   -------------------------------------------------------------------------- */
+
+/* The document is hidden by an inline <style> in every page's <head> and was
+   un-hidden by assets/site.js. This sheet loads after that inline block, so
+   this rule restores the page even when the script is unavailable. */
+html{display:block}
+
+*,*::before,*::after{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--sand);
+  color:var(--muted);
+  font-family:var(--sans);
+  font-size:17.5px;
+  line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+h1,h2,h3,h4{
+  font-family:var(--serif);
+  color:var(--deep);
+  font-weight:400;
+  line-height:1.2;
+  margin:0 0 14px;
+}
+p{margin:0 0 1.05em}
+p:last-child{margin-bottom:0}
+
+a{color:var(--gold-deep);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--deep)}
+b,strong{font-weight:700;color:var(--deep)}
+img,svg{max-width:100%}
+ul,ol{margin:0 0 1em;padding-left:1.15em}
+li{margin-bottom:.45em}
+hr{border:0;border-top:1px solid var(--rule);margin:34px 0}
+
+:focus-visible{
+  outline:3px solid rgba(193,122,46,.55);
+  outline-offset:2px;
+  border-radius:2px;
+}
+
+.wrap{max-width:1224px;margin:0 auto;padding:0 24px}
+
+/* Pages that carry a <section class="tight"> (the form) run in a narrow
+   reading column — page head included. Scoped to <main> so the masthead,
+   trust strip and footer stay full width, and specific enough to beat the
+   `main .wrap{max-width:760px}` rule inlined in that page's <head>. */
+main:has(section.tight) .wrap{max-width:830px}
+
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:100;
+  background:var(--deep);color:#fff;padding:12px 18px;
+  font-size:.9rem;font-weight:600;text-decoration:none;
+}
+.skip:focus{left:8px;top:8px;color:#fff}
+
+/* --------------------------------------------------------------------------
+   3. Masthead
+   -------------------------------------------------------------------------- */
+.masthead{background:var(--sand);border-bottom:1px solid var(--rule)}
+
+.bar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;height:72px;
+}
+
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+
+.badge{
+  flex:none;display:grid;place-items:center;
+  width:36px;height:36px;border-radius:9px;
+  background:#1A2B32;
+}
+.badge svg{width:20px;height:20px}
+
+.mark .text{display:flex;flex-direction:column;line-height:1.25}
+.mark .text b{
+  font-family:var(--serif);font-weight:500;font-size:1rem;color:var(--deep);
+}
+.mark .text span{font-size:.7rem;color:var(--soft);letter-spacing:.01em}
+
+.bar-right{display:flex;align-items:center;gap:10px}
+
+.menu-btn{
+  display:none;
+  font-family:inherit;font-size:.7rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--deep);background:transparent;
+  border:1px solid var(--rule);border-radius:999px;
+  padding:9px 14px;cursor:pointer;
+}
+.menu-btn:hover{border-color:var(--soft)}
+
+.leave{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:inherit;font-size:.8rem;font-weight:600;
+  color:#fff;background:#15222A;
+  border:0;border-radius:999px;
+  padding:9px 17px;cursor:pointer;
+}
+.leave svg{width:11px;height:11px}
+.leave:hover{background:#22323B}
+
+/* --------------------------------------------------------------------------
+   4. Main navigation
+   -------------------------------------------------------------------------- */
+nav.site{background:var(--nav-bg);border-bottom:1px solid #DBDACF}
+nav.site ul{
+  display:flex;flex-wrap:wrap;align-items:center;gap:26px;
+  list-style:none;margin:0;padding:0;
+}
+nav.site li{margin:0}
+nav.site a{
+  display:block;padding:19px 0;line-height:1;
+  font-size:14px;font-weight:500;color:#2B3D43;text-decoration:none;
+  border-bottom:2px solid transparent;
+}
+nav.site a:hover{color:var(--gold-deep)}
+nav.site a[aria-current="page"]{color:var(--gold-deep);border-bottom-color:var(--gold)}
+
+/* --------------------------------------------------------------------------
+   5. Trust strip
+   -------------------------------------------------------------------------- */
+.trust-strip{background:var(--white);border-bottom:1px solid #E5E5DB}
+.trust-strip .wrap{
+  display:flex;align-items:center;justify-content:center;gap:33px;
+  height:56px;
+  font-size:12.6px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+  color:#1D3137;
+}
+.trust-strip .dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--gold);opacity:.65;
+}
+
+/* --------------------------------------------------------------------------
+   6. Page head / hero
+   -------------------------------------------------------------------------- */
+.crumbs{
+  max-width:1224px;margin:0 auto;padding:6px 24px 0;
+  font-size:13.5px;color:var(--soft);
+}
+.crumbs a{color:var(--soft);text-decoration:none}
+.crumbs a:hover{color:var(--gold-deep);text-decoration:underline}
+
+.pagehead{padding:84px 0 40px}
+.pagehead h1{font-size:54px;line-height:1.2;margin:0 0 22px;max-width:760px}
+.pagehead .lede{
+  font-size:19px;line-height:1.76;color:var(--ink);
+  max-width:700px;margin:0;
+}
+
+.pagehead.hero{position:relative;overflow:hidden;padding:76px 0 62px}
+.pagehead.hero h1{
+  font-size:54px;line-height:1.23;max-width:560px;margin:0 0 28px;
+}
+.pagehead.hero h1 em{font-style:normal;color:var(--gold-deep)}
+
+/* the soft gold bloom on the right of the home hero */
+.pagehead.hero::after{
+  content:"";position:absolute;z-index:0;pointer-events:none;
+  right:6%;top:52%;width:540px;height:430px;transform:translateY(-40%);
+  background:radial-gradient(closest-side, rgba(193,122,46,.34), rgba(193,122,46,0) 100%);
+  filter:blur(18px);
+}
+.pagehead.hero .wrap{position:relative;z-index:1}
+
+.eyebrow{
+  display:flex;align-items:center;gap:12px;
+  font-size:12.7px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--gold-deep);
+  margin:0 0 20px;
+}
+.eyebrow::before{content:"";flex:none;width:24px;height:2px;background:currentColor}
+
+.contact-line{
+  margin:26px 0 0;font-size:.94rem;color:var(--muted);
+}
+.contact-line b{font-weight:700}
+.contact-line a{color:var(--gold-deep)}
+
+.urgent{
+  margin:30px 0 0;max-width:546px;
+  background:#E1E3DD;border-left:3px solid var(--mid);
+  padding:18px 22px;
+  font-size:16px;line-height:1.78;color:var(--muted);
+}
+.urgent b{color:var(--deep)}
+
+/* --------------------------------------------------------------------------
+   7. Sections and bands
+   -------------------------------------------------------------------------- */
+section{padding:88px 0}
+section.tight{padding-top:40px}   /* form page: sits close under its page head */
+.band-paper{background:var(--white)}
+.band-deep{background:linear-gradient(180deg,var(--band-top),var(--band-bot));color:var(--band-text)}
+
+.band-deep h1,.band-deep h2,.band-deep h3{color:#fff}
+.band-deep a{color:var(--gold)}
+.band-deep a:hover{color:#DFA662}
+.band-deep b,.band-deep strong{color:#fff}
+.band-deep .eyebrow{color:var(--gold)}
+
+.section-head{margin:0 0 40px;max-width:640px}
+.section-head h2{font-size:41px;line-height:1.2;margin:0 0 18px;max-width:560px}
+.section-head p{margin:0;font-size:17px;line-height:1.8}
+.band-deep .section-head p{color:var(--band-text)}
+
+/* --------------------------------------------------------------------------
+   8. Card grid (home)
+   -------------------------------------------------------------------------- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+.card{
+  display:flex;flex-direction:column;
+  background:var(--white);border:1px solid var(--rule);border-radius:3px;
+  padding:30px 32px;
+  text-decoration:none;color:inherit;
+  transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.card h3{font-size:21px;margin:0 0 13px}
+.card p{font-size:15px;line-height:1.88;color:var(--muted);margin:0 0 25px}
+.card .go{
+  margin-top:auto;
+  font-size:13px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--gold-deep);
+}
+.card:hover{
+  border-color:var(--gold-edge);
+  box-shadow:0 6px 20px rgba(22,35,42,.07);
+  transform:translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   9. About block (home)
+   -------------------------------------------------------------------------- */
+.about{display:grid;grid-template-columns:1.14fr 1fr;gap:56px;align-items:start}
+.mission p{font-size:18px;line-height:1.72}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:26px 0 0;padding:0}
+.chips li{
+  margin:0;
+  background:var(--gold-wash);
+  color:var(--gold-deep);
+  border-radius:3px;
+  padding:10px 14px;
+  font-size:12.6px;line-height:1;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+}
+
+.whatis{
+  background:var(--white);border:1px solid var(--rule-soft);border-radius:3px;
+  padding:30px 32px;
+  box-shadow:0 8px 26px rgba(22,35,42,.05);
+}
+.whatis h3{font-size:1.28rem;margin:0 0 14px}
+.whatis p{font-size:16.5px;line-height:1.82}
+
+.pull{margin-top:24px;padding-top:22px;border-top:1px solid var(--rule-soft)}
+.pull blockquote{
+  margin:0 0 10px;
+  font-family:var(--serif);font-style:italic;font-size:1.14rem;line-height:1.45;
+  color:var(--deep);
+}
+.pull cite{
+  font-style:normal;
+  font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--gold-deep);
+}
+
+/* --------------------------------------------------------------------------
+   10. Buttons
+   -------------------------------------------------------------------------- */
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:42px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:inherit;font-size:16.5px;font-weight:600;line-height:1.3;
+  text-decoration:none;text-align:center;
+  border:1.5px solid transparent;border-radius:5px;
+  padding:20px 28px;cursor:pointer;
+  transition:background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.btn small{display:block;font-size:.76rem;font-weight:400;opacity:.8;margin-top:3px}
+
+/* Solid gold. NOTE: in the reference screenshots this button renders with an
+   invisible label on the dark band (gold text on a gold fill). Treated as a
+   bug in the original sheet and given a readable dark label here. */
+.btn-solid{background:var(--gold);border-color:var(--gold);color:#26170A}
+.btn-solid:hover{background:#AC6B26;border-color:#AC6B26;color:#26170A}
+
+/* Quiet button defaults to the light-background form (court/rights use it on
+   sand); the dark band re-skins it. Without the split it renders white-on-white
+   and the label disappears. */
+.btn-quiet{background:var(--paper);border-color:var(--rule);color:var(--deep)}
+.btn-quiet:hover{border-color:var(--soft);color:var(--deep)}
+.band-deep .btn-quiet,
+.actions-deep .btn-quiet{background:transparent;border-color:rgba(255,255,255,.24);color:#fff}
+.band-deep .btn-quiet:hover,
+.actions-deep .btn-quiet:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.42);color:#fff}
+
+.btn-invert{background:var(--deep);border-color:var(--deep);color:#fff}
+.btn-invert:hover{background:#22323B;border-color:#22323B;color:#fff}
+
+/* --------------------------------------------------------------------------
+   11. Case-stage spine (court advocacy)
+   -------------------------------------------------------------------------- */
+.spine{list-style:none;margin:0;padding:0 0 0 42px;position:relative;max-width:915px}
+.spine::before{
+  content:"";position:absolute;left:7px;top:10px;bottom:10px;
+  width:1px;background:rgba(193,122,46,.42);
+}
+
+.step{position:relative;margin:0 0 44px}
+.step:last-child{margin-bottom:0}
+.step h3{font-size:1.28rem;color:#fff;margin:0 0 18px}
+
+.node{
+  position:absolute;left:-42px;top:7px;
+  width:15px;height:15px;border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 0 4px var(--band-top);
+}
+
+.pair{display:grid;grid-template-columns:132px 1fr;gap:18px;margin:0 0 14px}
+.pair:last-child{margin-bottom:0}
+.pair p{margin:0;font-size:16px;line-height:1.85;color:#EDEDE6}
+.pair.no p{color:var(--band-text)}
+
+.tag{
+  align-self:start;justify-self:start;
+  display:inline-block;
+  font-size:.66rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  border-radius:4px;padding:6px 11px;white-space:nowrap;
+}
+.tag-yes{background:var(--gold-wash);color:var(--gold-deep)}
+.tag-no{background:transparent;color:var(--band-text);border:1.5px solid #33454C}
+
+/* progressive-reveal hook used by assets/site.js — visible by default so the
+   content is never trapped behind a script that fails to load */
+.reveal{opacity:1;transform:none}
+
+/* --------------------------------------------------------------------------
+   12. Protection-order cards
+   -------------------------------------------------------------------------- */
+.po-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.po{
+  background:var(--white);border:1px solid var(--rule);border-radius:3px;
+  padding:26px 28px;
+}
+.po h3{font-size:1.06rem;margin:0 0 6px}
+.po .abbr{
+  font-size:.66rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--gold-deep);margin:0 0 14px;
+}
+.po p{font-size:16px;line-height:1.85}
+.po dl{margin:18px 0 0;font-size:15.5px;line-height:1.75}
+.po dt{
+  font-size:.78rem;font-weight:700;color:var(--deep);
+  margin-top:14px;
+}
+.po dt:first-child{margin-top:0}
+.po dd{margin:2px 0 0;color:var(--muted)}
+
+/* --------------------------------------------------------------------------
+   13. Service blocks
+   -------------------------------------------------------------------------- */
+.svc{
+  display:grid;grid-template-columns:1fr 1.47fr;gap:48px;
+  border-top:1px solid var(--rule);
+  padding:36px 0;
+}
+.svc > div h3{font-size:22px;margin:0 0 12px}
+.svc .blurb{font-size:16px;line-height:1.875;color:var(--muted);margin:0}
+
+.svc-list{columns:2;column-gap:44px;list-style:none;margin:0;padding:0}
+.svc-list.one{columns:1}
+.svc-list li{
+  break-inside:avoid;
+  position:relative;padding-left:22px;margin:0 0 13px;
+  font-size:16px;line-height:1.875;color:var(--muted);
+}
+.svc-list li::before{
+  content:"–";position:absolute;left:0;top:0;
+  color:var(--gold);font-weight:700;
+}
+
+/* --------------------------------------------------------------------------
+   14. Know-your-rights columns
+   -------------------------------------------------------------------------- */
+.kyr-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.kyr-col{
+  background:#1E333E;border-radius:3px;padding:30px 32px;
+}
+.kyr-col.req{background:#081219}
+.kyr-col h3{
+  font-family:var(--sans);
+  font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 12px;
+}
+.kyr-col .lead-in{font-size:16px;line-height:1.8;color:var(--band-text);margin:0 0 18px}
+.kyr-col ul{list-style:none;margin:0;padding:0}
+.kyr-col li{
+  position:relative;padding-left:22px;margin:0 0 14px;
+  font-size:16px;line-height:1.85;color:#E4E4DA;
+}
+.kyr-col li::before{
+  content:"–";position:absolute;left:0;top:0;color:var(--gold);font-weight:700;
+}
+
+.warnbox{
+  background:var(--gold-wash);border:1px solid var(--gold-edge);border-radius:3px;
+  padding:28px 32px;margin:26px 0 0;
+  color:#5A4416;
+}
+.warnbox h3{font-size:1.14rem;color:#4A3610;margin:0 0 14px}
+.warnbox p{font-size:16px;line-height:1.85;color:#5A4416}
+.warnbox b{color:#3E2D0C}
+
+.note{font-size:16px;line-height:1.75;color:var(--muted);max-width:760px}
+.band-deep .note{color:var(--band-text)}
+
+/* pending-content marker used throughout the copy */
+.verify{
+  background:var(--gold-wash);
+  color:#5A4416;
+  box-shadow:0 0 0 2px var(--gold-wash);
+  border-radius:2px;
+  font-weight:600;
+  text-decoration:none;
+}
+a.verify:hover{color:#3E2D0C}
+
+/* --------------------------------------------------------------------------
+   15. Definitions / do-not block / Q&A
+   -------------------------------------------------------------------------- */
+.defs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.def{
+  background:var(--white);border:1px solid var(--rule);border-radius:3px;
+  padding:26px 28px;
+}
+.def h3{font-size:1.14rem;margin:0 0 12px}
+.def p{font-size:16px;line-height:1.85}
+
+.donot{
+  border:2px solid var(--deep);border-radius:3px;
+  padding:26px 30px;margin:26px 0 0;
+  background:var(--white);
+}
+.donot p{font-size:16px;line-height:1.85;color:var(--ink)}
+.donot p:first-child{color:var(--deep);font-size:17px}
+
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:38px 40px}
+.qa h3{
+  font-family:var(--sans);
+  font-size:17px;font-weight:700;color:var(--deep);
+  margin:0 0 10px;line-height:1.4;
+}
+.qa p{font-size:15.5px;line-height:1.85}
+.qa .ref{
+  font-size:13.5px;line-height:1.75;color:var(--soft);
+  margin-top:14px;
+}
+.qa .ref a{color:var(--gold-deep)}
+
+.cites{
+  border-top:1px solid var(--rule);margin-top:44px;padding-top:24px;
+  font-size:13.5px;line-height:1.8;color:var(--soft);
+}
+.cites a{color:var(--gold-deep)}
+
+/* --------------------------------------------------------------------------
+   16. Footer
+   -------------------------------------------------------------------------- */
+footer{background:var(--foot);color:var(--foot-text);padding:56px 0 114px}
+.foot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px}
+footer h3{
+  font-family:var(--sans);
+  font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 14px;
+}
+footer p{font-size:15px;line-height:1.8;color:var(--foot-text)}
+footer b{color:var(--foot-link)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:0 0 10px}
+footer a{color:var(--foot-link);font-size:15px;text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:#fff}
+
+.fineprint{
+  border-top:1px solid rgba(255,255,255,.09);
+  margin:44px 0 0;padding-top:22px;
+  font-size:13.3px;line-height:1.9;color:var(--foot-fine);
+  max-width:640px;
+}
+
+/* --------------------------------------------------------------------------
+   17. Sticky call bar (small screens only)
+   -------------------------------------------------------------------------- */
+.callbar{display:none}
+
+/* --------------------------------------------------------------------------
+   18. Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width:1080px){
+  .cards,.po-grid,.defs{grid-template-columns:repeat(2,1fr)}
+  .qa{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:1fr;gap:40px}
+  nav.site ul{gap:20px}
+}
+
+@media (max-width:820px){
+  .svc{grid-template-columns:1fr;gap:22px}
+  .svc-list{columns:1}
+  .kyr-cols{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:repeat(2,1fr);gap:30px}
+}
+
+@media (max-width:760px){
+  .bar{height:64px}
+  .mark .text b{font-size:.9rem}
+  .mark .text span{font-size:.64rem}
+  .menu-btn{display:inline-block}
+
+  /* collapsed by default; assets/site.js flips aria-expanded on #menuBtn */
+  nav.site{display:none}
+  .masthead:has(#menuBtn[aria-expanded="true"]) nav.site{display:block}
+  nav.site ul{flex-direction:column;align-items:stretch;gap:0;padding:8px 0}
+  nav.site a{padding:12px 0;border-bottom:1px solid transparent}
+  nav.site a[aria-current="page"]{border-bottom-color:transparent;font-weight:700}
+
+  .trust-strip{display:none}
+
+  .pagehead{padding:40px 0 30px}
+  .pagehead h1{font-size:2rem}
+  .pagehead.hero{padding:40px 0 44px}
+  .pagehead.hero h1{font-size:2.15rem;max-width:none}
+  .pagehead.hero::after{display:none}
+  .pagehead .lede{font-size:1rem}
+
+  section{padding:48px 0}
+  .section-head h2{font-size:1.7rem}
+  .cards,.po-grid,.defs,.qa{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:26px}
+
+  .spine{padding-left:32px}
+  .spine::before{left:5px}
+  .node{left:-32px;width:12px;height:12px}
+  .pair{grid-template-columns:1fr;gap:8px}
+
+  .actions{flex-direction:column;align-items:stretch}
+  .btn{width:100%}
+
+  /* room for the fixed bar */
+  body{padding-bottom:64px}
+  .callbar{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;
+    box-shadow:0 -4px 18px rgba(22,35,42,.18);
+  }
+  .callbar .call,.callbar .out{
+    display:flex;align-items:center;justify-content:center;
+    padding:19px 10px;
+    font-size:.98rem;font-weight:700;text-decoration:none;
+  }
+  .callbar .call{flex:2;background:var(--gold);color:#26170A}
+  .callbar .out{flex:1;background:var(--deep);color:#fff}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   19. Print
+   -------------------------------------------------------------------------- */
+@media print{
+  @page{margin:.6in}
+  html,body{background:#fff;color:#000}
+  .masthead,nav.site,.trust-strip,.callbar,.skip,.crumbs,footer,.actions,.btn{
+    display:none !important;
+  }
+  .band-deep,.band-paper,.card,.po,.def,.kyr-col{
+    background:#fff !important;color:#000 !important;
+  }
+  .band-deep h1,.band-deep h2,.band-deep h3,.step h3,.pair p,.kyr-col li,
+  .kyr-col .lead-in,.band-deep .note{color:#000 !important}
+  .kyr-col,.card,.po,.def{border:1px solid #999 !important}
+  .tag-yes,.tag-no{border:1px solid #666 !important;color:#000 !important;background:#fff !important}
+  section{padding:18pt 0}
+  a{color:#000;text-decoration:underline}
+  .cards,.po-grid,.defs,.qa,.kyr-cols{display:block}
+  .card,.po,.def{margin-bottom:10pt;break-inside:avoid}
+  .step,.svc{break-inside:avoid}
+}
